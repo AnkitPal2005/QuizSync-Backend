@@ -2,10 +2,15 @@
   "name": "quizsync-backend",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "dist/index.js",
    "scripts": {
-    "dev": "tsx watch src/app.ts",
-    "build": "tsc"
+    "dev": "tsx watch index.ts",
+    "start:ts": "tsx index.ts",
+    "start:dev:ts": "tsx index.ts --port=3000 --env=dev --debug",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "start:dev": "node dist/index.js --port=3000 --env=dev --debug",
+    "clean": "powershell -NoProfile -Command \"if (Test-Path dist) { Remove-Item -Recurse -Force dist }\""
   },
   "keywords": [],
   "author": "",

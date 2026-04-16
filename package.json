@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "description": "",
   "main": "dist/index.js",
-   "scripts": {
+  "scripts": {
     "dev": "tsx watch index.ts",
     "start:ts": "tsx index.ts",
-    "start:dev:ts": "tsx index.ts --port=3000 --env=dev --debug",
+    "start:dev:ts": "tsx index.ts --port=5000 --env=dev --debug",
+    "db:seed": "tsx prisma/seed.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "start:dev": "node dist/index.js --port=3000 --env=dev --debug",
+    "start:dev": "node dist/index.js --port=5000 --env=dev --debug",
     "clean": "powershell -NoProfile -Command \"if (Test-Path dist) { Remove-Item -Recurse -Force dist }\""
   },
   "keywords": [],
@@ -17,15 +18,24 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@prisma/adapter-pg": "^7.7.0",
+    "@prisma/client": "^7.7.0",
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "nodemon": "^3.1.14",
+    "zod": "^4.3.6"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^25.6.0",
+    "prisma": "^7.7.0",
     "tsx": "^4.0.0",
     "typescript": "^6.0.2"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
   }
 }

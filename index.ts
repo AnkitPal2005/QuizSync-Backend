@@ -6,7 +6,7 @@ import app from './app/index.js';
 const server = createServer(app);
 
 const portArg = argvMap.get('port');
-const port = typeof portArg === 'number' ? portArg : 3000;
+const port = typeof portArg === 'number' ? portArg : 5000;
 
 server.listen(port, (err?: Error) => {
 	if (!err) {
